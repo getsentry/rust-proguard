@@ -874,10 +874,6 @@ const INLINE_CHAIN_REWRITE_TWO_MAPPING: &str = r#"com.example.HomeFragment -> co
 
 /// Asserts that both the mapper and the cache remap `input` to `expected`.
 #[track_caller]
-#[expect(
-    clippy::unwrap_used,
-    reason = "`allow-unwrap-in-tests` only covers `#[test]` fns, not helpers"
-)]
 fn assert_remaps(mapping: &str, input: &str, expected: &str) {
     let mapper = ProguardMapper::from(mapping);
     assert_eq!(
